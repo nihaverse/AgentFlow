@@ -23,6 +23,7 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 python_files = ["test_*.py"]
+pythonpath = ["backend"]
 
 [tool.ruff]
 line-length = 100
