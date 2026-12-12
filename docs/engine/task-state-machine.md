@@ -178,6 +178,18 @@ Tests must check that both names appear, without asserting exact message wording
 
 Unknown strings and objects of incorrect types are programming errors, outside exhaustive state-event tests.
 
+#### Input Contract
+
+The engine accepts only `TaskState` and `TaskEvent` enum members.
+
+- State and event enums use plain `Enum`, not `StrEnum`.
+- Enum member values must equal their names (e.g. `TaskState.RUNNING.value == "RUNNING"`).
+- String-to-enum conversion is the caller's responsibility at the system boundary.
+- Invalid argument types, including strings, `None`, integers, or members of the wrong enum class, raise `TypeError`.
+- Type validation must happen before transition lookup.
+- Unknown strings converted at the boundary raise Python's standard `ValueError` through enum lookup.
+- `IllegalTransition` is an ordinary `Exception` subclass, not a subclass of `TypeError`, `ValueError`, or `KeyError`.
+
 ### 6.2 Terminal and Event Rules
 
 - `SUCCEEDED` and `CANCELLED` have no outgoing transitions.
@@ -246,3 +258,19 @@ The following are enforced outside the pure engine:
 - No mutation of shared state.
 - Illegal transitions raise `IllegalTransition`.
 - Import paths use `engine.*`, consistent with project configuration.
+
+### Public API
+
+`engine.__init__` exports exactly these nine names:
+
+- `TaskState`
+- `TaskEvent`
+- `AUTOMATIC_TERMINAL_STATES`
+- `PERMANENT_STATES`
+- `NON_TERMINAL_STATES`
+- `MANUAL_ONLY_EVENTS`
+- `next_state`
+- `legal_sources`
+- `IllegalTransition`
+
+No other names are part of the public API.
