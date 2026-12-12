@@ -3,7 +3,12 @@ name = "agentflow"
 version = "0.1.0"
 description = "A fault-tolerant AI workflow orchestration platform"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "django>=6.1.4",
+    "django-environ>=0.14.0",
+    "djangorestframework>=3.18.3",
+    "psycopg[binary]>=3.2,<4",
+]
 
 [dependency-groups]
 dev = [
