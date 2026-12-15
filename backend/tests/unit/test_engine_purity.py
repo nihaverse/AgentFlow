@@ -52,6 +52,21 @@ def test_engine_has_no_infrastructure_imports():
 
 
 def test_engine_package_imports():
-    from engine.core import ENGINE_NAME
+    from engine import (
+        IllegalTransition,
+        TaskEvent,
+        TaskState,
+        legal_sources,
+        next_state,
+    )
 
-    assert ENGINE_NAME == "agentflow-engine"
+    assert (
+        next_state(
+            TaskState.PENDING,
+            TaskEvent.DEPS_SATISFIED,
+        )
+        is TaskState.READY
+    )
+
+    assert TaskState.PENDING in legal_sources(TaskEvent.DEPS_SATISFIED)
+    assert issubclass(IllegalTransition, Exception)
