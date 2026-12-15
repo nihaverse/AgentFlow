@@ -68,3 +68,45 @@ MANUAL_ONLY_EVENTS = frozenset(
         "RESTORE",
     }
 )
+
+EXPECTED_INCOMING_TRANSITIONS = {
+    "PENDING": {
+        ("SKIPPED", "RESTORE"),
+    },
+    "READY": {
+        ("PENDING", "DEPS_SATISFIED"),
+        ("RETRY_WAIT", "RETRY_DUE"),
+        ("FAILED", "MANUAL_RETRY"),
+    },
+    "QUEUED": {
+        ("READY", "DISPATCHED"),
+    },
+    "RUNNING": {
+        ("QUEUED", "CLAIMED"),
+    },
+    "RETRY_WAIT": {
+        ("RUNNING", "RETRY_SCHEDULED"),
+    },
+    "SUCCEEDED": {
+        ("RUNNING", "COMPLETED"),
+    },
+    "FAILED": {
+        ("RUNNING", "TASK_FAILED"),
+    },
+    "SKIPPED": {
+        ("PENDING", "UPSTREAM_FAILED"),
+    },
+    "CANCELLED": {
+        ("PENDING", "CANCEL"),
+        ("READY", "CANCEL"),
+        ("QUEUED", "CANCEL"),
+        ("RUNNING", "CANCEL"),
+        ("RETRY_WAIT", "CANCEL"),
+    },
+}
+
+AUTOMATIC_TERMINAL_STATES = frozenset({"SUCCEEDED", "FAILED", "SKIPPED", "CANCELLED"})
+
+PERMANENT_STATES = frozenset({"SUCCEEDED", "CANCELLED"})
+
+NON_TERMINAL_STATES = frozenset(set(STATES) - AUTOMATIC_TERMINAL_STATES)
