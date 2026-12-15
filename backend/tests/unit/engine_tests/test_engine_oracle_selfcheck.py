@@ -3,6 +3,7 @@ from collections import Counter
 from engine_tests.oracle import (
     AUTOMATIC_EVENTS,
     EVENTS,
+    EXPECTED_INCOMING_TRANSITIONS,
     EXPECTED_TRANSITIONS,
     MANUAL_ONLY_EVENTS,
     STATES,
@@ -89,3 +90,12 @@ def test_incoming_transition_counts_per_state():
     actual_counts = Counter(target for target in EXPECTED_TRANSITIONS.values())
 
     assert {state: actual_counts[state] for state in STATES} == expected_counts
+
+
+def test_incoming_transitions_match_independent_expected_table():
+    actual_incoming = {state: set() for state in STATES}
+
+    for (source, event), target in EXPECTED_TRANSITIONS.items():
+        actual_incoming[target].add((source, event))
+
+    assert actual_incoming == EXPECTED_INCOMING_TRANSITIONS
