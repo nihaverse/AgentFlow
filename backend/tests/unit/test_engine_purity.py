@@ -9,6 +9,12 @@ FORBIDDEN_IMPORTS = {
     "redis",
     "requests",
     "httpx",
+    "apps",
+    "messaging",
+    "worker",
+    "gateway",
+    "observability",
+    "config",
 }
 
 
